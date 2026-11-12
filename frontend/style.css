@@ -6,11 +6,12 @@ body {
 }
 
 main.container {
+  width: 100%;
   max-width: 640px;
 }
 
 article {
-  padding: 33rem;
+  padding: 4rem;
   font-size: 1.15rem;
 }
 
