@@ -1,8 +1,12 @@
-FROM nginx:alpine
+FROM node:24-alpine AS lint
 LABEL maintainer="jakub.bobon@example.com" autor="Jakub Boboń" data="2026-11-05"
-RUN apk add --no-cache nodejs npm && npm install -g htmlhint
-COPY index.html style.css script.js /usr/share/nginx/html/
+RUN npm install -g htmlhint@1.9.2
+WORKDIR /site
+COPY index.html style.css script.js ./
+RUN htmlhint index.html
+
+FROM nginx:alpine
+LABEL maintainer="student.student@student.com"
+COPY --from=lint /site/ /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-RUN date > /usr/share/nginx/html/build.txt
-RUN htmlhint /usr/share/nginx/html/index.html
 EXPOSE 80
