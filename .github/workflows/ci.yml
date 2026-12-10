@@ -13,6 +13,8 @@ env:
   POSTGRES_DB: breachdb
   POSTGRES_USER: breach
   POSTGRES_PASSWORD: haslo-tylko-dla-ci
+  APP_DB_USER: breach_app
+  APP_DB_PASSWORD: haslo-aplikacji-dla-ci
 
 jobs:
   test:
