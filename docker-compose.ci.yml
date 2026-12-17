@@ -6,3 +6,5 @@ services:
     image: ${FRONTEND_IMAGE}
     ports:
       - "8080:80"
+  log:
+    image: ${LOG_IMAGE}
